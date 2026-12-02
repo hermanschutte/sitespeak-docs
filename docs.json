@@ -287,6 +287,7 @@
               "api-reference/agency/add-topup-credits",
               "api-reference/agency/list-client-chatbots",
               "api-reference/agency/create-client-chatbot",
+              "api-reference/agency/create-client-login-link",
               "api-reference/agency/list-webhooks",
               "api-reference/agency/create-webhook",
               "api-reference/agency/update-webhook",

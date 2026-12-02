@@ -75,6 +75,10 @@ The same roles available for agency team members apply to client users:
 | **Editor** | Can view and respond to messages in the inbox and update chatbot answers |
 | **Member** | Can view and respond to messages in the inbox |
 
+### Logging Client Users In From Your Own Site
+
+If your customers already sign in on your own site, you can send them to their dashboard with no second login. Your server requests a one-time link with [Create Client Login Link](/api-reference/agency/create-client-login-link) and redirects the customer to it. This needs a verified [custom domain](/agency/custom-domain).
+
 ## Per-Client Usage Limits
 
 You can set individual message credit and source limits for each client. This lets you control how much of your agency's total allocation each client can use.
