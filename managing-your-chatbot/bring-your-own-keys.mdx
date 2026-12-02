@@ -28,8 +28,8 @@ Your keys cover more than the chat reply. The steps that prepare each answer (se
 
 | Provider | Used for | Key format |
 |----------|----------|------------|
-| **OpenAI** | GPT models (GPT-4.1, GPT-5, etc.) and answer preparation | `sk-...` |
-| **Anthropic** | Claude models (Claude Sonnet 4.5, Claude Haiku, etc.) | `sk-ant-...` |
+| **OpenAI** | GPT models (GPT-5.6 Luna, GPT-6 Sol, etc.) and answer preparation | `sk-...` |
+| **Anthropic** | Claude models (Claude Sonnet 4.6, Claude Sonnet 5.5, Claude Haiku 4.5, etc.) | `sk-ant-...` |
 | **Google** | Gemini models (Gemini 3.1 Flash Lite, Gemini 3.6 Flash) | `AQ...` or `AIza...` |
 | **Cohere** | Search result reranking | Your Cohere API key |
 
@@ -44,7 +44,7 @@ Account-level keys apply to all chatbots on your account. This is the recommende
     Go to your profile settings by clicking your avatar in the top right, then select **LLM API Keys** from the sidebar.
   </Step>
   <Step title="Click Add Key">
-    Under the provider you want to configure (OpenAI or Anthropic), click **Add Key**.
+    Under the provider you want to configure (OpenAI, Anthropic, Google or Cohere), click **Add Key**.
   </Step>
   <Step title="Enter your API key">
     Paste your API key into the input field. You can toggle visibility using the eye icon.
@@ -94,7 +94,7 @@ All API keys are encrypted using **AES-256-CBC** encryption before being stored 
 
 ### Direct provider communication
 
-When your own keys are used, requests are sent **directly to the LLM provider** (OpenAI or Anthropic). Your keys are never routed through third-party monitoring or logging services.
+When your own keys are used, requests are sent **directly to the provider** (OpenAI, Anthropic, Google or Cohere). Your keys are never routed through third-party monitoring or logging services.
 
 ### Secure transmission
 
@@ -105,7 +105,7 @@ All API key transmission between your browser and our servers, and between our s
 When a message is processed using your own API key:
 
 - **No credits are deducted** from your monthly allowance
-- You are billed directly by the LLM provider (OpenAI or Anthropic) based on their pricing
+- You are billed directly by the provider (OpenAI, Anthropic, Google or Cohere) based on their pricing
 
 When your own key is not available for the model being used (for example, you have an OpenAI key but your chatbot uses a Claude model), messages will use platform keys and count against your credits as normal.
 
