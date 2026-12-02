@@ -9,7 +9,9 @@ Available on agency plans with a verified [custom domain](/agency/custom-domain)
 Use this when your customers already sign in on your own site. After you check who the customer is, request a login link and redirect their browser to it. They land in their workspace on your domain, logged in, with no password to create.
 
 - The link works one time and expires 5 minutes after you create it. Request a new link for each login.
-- If no user with this email exists, the user is created and added to the client workspace. If the user exists, they are added to the workspace when they are not a member yet.
+- If no user with this email exists, the user is created and added to the client workspace.
+- A user who already exists must be a member of one of your client workspaces. They are added to this workspace when they are not a member of it yet. For a person who already has an account and is not in your workspaces, send an invitation first.
+- Redirect the customer's browser to the link. Do not send the link by email or chat: a mail scanner or a link preview can open it first and use it up.
 - You are responsible for checking the customer's identity before you request a link. Request it from your server, never from the browser.
 
 ## Path Parameters
@@ -89,8 +91,8 @@ const data = await response.json();
     Returns when no client workspace with this ID exists in your agency.
   </Tab>
   <Tab title="422 Validation error">
-    Returns when a field is invalid, when your agency has no verified custom domain, or when a login link is not available for this user. A link is not available for the agency owner, for your agency team members, for a user who has their own account or belongs to a workspace outside your agency, or for a user who turned on two-factor authentication. These users log in with their email and password.
+    Returns when a field is invalid, when your agency has no verified custom domain, or when a login link is not available for this user. A link is not available for the agency owner, for your agency team members, for an existing user who is not a member of one of your client workspaces, for a user who has their own account or belongs to a workspace outside your agency, for a user who has not verified their email, or for a user who turned on two-factor authentication. These users log in with their email and password.
   </Tab>
 </Tabs>
 
-A link that is expired, already used, or opened on a different domain sends the user to your login page.
+A link that is expired, already used, opened on a different domain, or made for a user who was removed from the workspace sends the user to your login page.
