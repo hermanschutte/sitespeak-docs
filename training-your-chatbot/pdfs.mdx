@@ -1,7 +1,7 @@
 ---
 title: "Train Your Chatbot on PDFs and Files"
 sidebarTitle: "PDFs & Files"
-description: "Upload PDFs, CSVs, text files, and audio files to train your chatbot on documents, manuals, and other content."
+description: "Upload PDF, Word, PowerPoint, Excel, CSV, text, image, audio and video files to train your chatbot on documents, manuals, and other content."
 icon: "file-text"
 ---
 
@@ -21,8 +21,8 @@ Upload documents to train your chatbot on product manuals, user guides, policies
   <Step title="Click Add Sources">
     Click the **+ Add Sources** button.
   </Step>
-  <Step title="Select PDF from the dropdown">
-    Select **PDF** from the source type dropdown.
+  <Step title="Select PDF or Files from the dropdown">
+    Select **PDF** or **Files** from the source type dropdown.
   </Step>
   <Step title="Choose your files">
     Click **Choose files** and select the files you want to upload. You can upload multiple files at once.
@@ -40,21 +40,27 @@ Upload documents to train your chatbot on product manuals, user guides, policies
 
 ## Supported File Types
 
-From the PDF source type, you can upload:
+The **PDF**, **Files** and **Audio** source types accept the same files:
 
 - **PDF files** (.pdf)
+- **Word documents** (.doc, .docx)
+- **PowerPoint presentations** (.ppt, .pptx)
+- **Excel spreadsheets** (.xls, .xlsx)
 - **CSV files** (.csv)
-- **Text files** (.txt)
+- **Text files** (.txt, .md, .rtf, .json)
+- **Images** (.png, .jpg, .jpeg, .gif)
+- **Audio and video files** (.mp3, .mp4, .mp2, .aac, .wav, .flac, .pcm, .m4a, .ogg, .opus, .webm). See [Audio](/training-your-chatbot/audio).
+
+Each file can be up to 50 MB.
 
 ---
 
 ## Best Practices
 
-### Ensure Text is Extractable
+### Scanned Documents
 
-- PDFs should contain actual text, not just scanned images
-- Check that you can copy and paste text from your PDF before uploading
-- Scanned documents may not extract properly if they haven't been OCR processed
+- If you can copy and paste text from your PDF, we read that text directly
+- We read scanned PDFs and image files with text recognition (OCR), so clear scans give the best results
 
 ### Use Descriptive File Names
 
@@ -63,7 +69,7 @@ From the PDF source type, you can upload:
 
 ### Keep Content Current
 
-- Re-upload files when the content changes
+- To update a file, upload the new version under a new file name, then delete the old source. We skip an upload that has the same file name as a source you already have
 - Delete outdated versions from your Sources to avoid confusion
 
 <Cta />
