@@ -1,7 +1,7 @@
 ---
 title: "Train Your Chatbot on PDFs and Files"
 sidebarTitle: "PDFs & Files"
-description: "Upload PDF, Word, PowerPoint, Excel, CSV, text, image and audio files to train your chatbot on documents, manuals, and other content."
+description: "Upload PDF, Word, PowerPoint, Excel, CSV, text, image, audio and video files to train your chatbot on documents, manuals, and other content."
 icon: "file-text"
 ---
 
@@ -40,7 +40,7 @@ Upload documents to train your chatbot on product manuals, user guides, policies
 
 ## Supported File Types
 
-The **PDF** and **Files** source types accept the same files:
+The **PDF**, **Files** and **Audio** source types accept the same files:
 
 - **PDF files** (.pdf)
 - **Word documents** (.doc, .docx)
@@ -51,17 +51,16 @@ The **PDF** and **Files** source types accept the same files:
 - **Images** (.png, .jpg, .jpeg, .gif)
 - **Audio and video files** (.mp3, .mp4, .mp2, .aac, .wav, .flac, .pcm, .m4a, .ogg, .opus, .webm). See [Audio](/training-your-chatbot/audio).
 
-Each file can be up to 50 MB. If a file has another type or is larger, the upload stops and shows a message.
+Each file can be up to 50 MB.
 
 ---
 
 ## Best Practices
 
-### Ensure Text is Extractable
+### Scanned Documents
 
-- PDFs should contain actual text, not just scanned images
-- Check that you can copy and paste text from your PDF before uploading
-- Scanned documents may not extract properly if they haven't been OCR processed
+- If you can copy and paste text from your PDF, we read that text directly
+- We read scanned PDFs and image files with text recognition (OCR), so clear scans give the best results
 
 ### Use Descriptive File Names
 
@@ -70,7 +69,7 @@ Each file can be up to 50 MB. If a file has another type or is larger, the uploa
 
 ### Keep Content Current
 
-- Re-upload files when the content changes
+- To update a file, upload the new version under a new file name, then delete the old source. We skip an upload that has the same file name as a source you already have
 - Delete outdated versions from your Sources to avoid confusion
 
 <Cta />
