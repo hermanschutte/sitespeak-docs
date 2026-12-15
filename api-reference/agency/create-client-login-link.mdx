@@ -14,6 +14,14 @@ Use this when your customers already sign in on your own site. After you check w
 - Redirect the customer's browser to the link. Do not send the link by email or chat: a mail scanner or a link preview can open it first and use it up.
 - You are responsible for checking the customer's identity before you request a link. Request it from your server, never from the browser.
 
+## Setup Wizard
+
+When the workspace has no AI agent yet, the link opens the setup wizard, where the customer creates their first agent. Send `website_url` and `template` to fill in their website and select a template for them. The customer can change both.
+
+To show the wizard, create the client workspace without the `chatbot` object. When the workspace already has an agent, the link opens the dashboard and both fields are ignored.
+
+If the customer leaves the wizard before they create an agent, the next login link opens it again. Send both fields each time you request a link.
+
 ## Path Parameters
 
 | Name | Type | Description |
@@ -35,6 +43,8 @@ Use this when your customers already sign in on your own site. After you check w
 | email* | String | The email address of the client user. |
 | name | String | The user's name. Used only when the user is created. Defaults to the part of the email before the @. |
 | role | String | The role the user gets when they are added to the workspace: `admin`, `editor` or `member`. Defaults to `admin`. The role of an existing member does not change. |
+| website_url | String | The customer's website. The setup wizard fills it in. |
+| template | String | The template that the setup wizard selects. Use the last part of the template's address on [sitespeak.ai/templates](https://sitespeak.ai/templates), for example `customer-support`. An unknown template is ignored. |
 
 <RequestExample>
 ```bash cURL
@@ -44,7 +54,9 @@ curl -X POST "https://api.sitespeak.ai/v1/agency/clients/{client_id}/login-link"
   -H "Content-Type: application/json" \
   -d '{
     "email": "owner@acme.example",
-    "name": "Jane Owner"
+    "name": "Jane Owner",
+    "website_url": "https://acme.example",
+    "template": "customer-support"
   }'
 ```
 
@@ -60,7 +72,9 @@ const response = await fetch(
     },
     body: JSON.stringify({
       email: 'owner@acme.example',
-      name: 'Jane Owner'
+      name: 'Jane Owner',
+      website_url: 'https://acme.example',
+      template: 'customer-support'
     })
   }
 );
@@ -78,7 +92,7 @@ const data = await response.json();
 {
   "login_link": {
     "email": "owner@acme.example",
-    "url": "https://dashboard.youragency.com/login-link/3VAsURcnAO1pe22wf7bv8U95bWNkWkK5UO4wxzZaaGpn4sQIvEHjOstHZ25T2Esj",
+    "url": "https://dashboard.youragency.com/login-link/3VAsURcnAO1pe22wf7bv8U95bWNkWkK5UO4wxzZaaGpn4sQIvEHjOstHZ25T2Esj?url=https%3A%2F%2Facme.example&template=customer-support",
     "expires_at": "2026-12-02T11:53:18+00:00"
   }
 }
