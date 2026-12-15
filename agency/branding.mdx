@@ -57,6 +57,18 @@ https://youragency.com/pricing?email=customer%40example.com#plans
 - Leave the field empty to keep the default pricing page for everyone.
 - Include the protocol (e.g. `https://youragency.com/pricing`).
 
+## Login URL
+
+Set a **Login URL** when your customers sign in on your own site and you open their workspace with [login links](/api-reference/agency/create-client-login-link).
+
+- When a client user logs out, they go to your login page instead of the login page on your custom domain.
+- The Password page is hidden from their profile, because they sign in on your site.
+- Your own agency team keeps the Password page and the login page on your custom domain.
+
+Logging out ends the dashboard session only. End the session on your own site too. If you don't, your login page can send the customer straight back to the dashboard.
+
+Leave the field empty if your customers log in on your custom domain with an email and password.
+
 ## Powered By
 
 By default, the chat widget shows a small "Powered by SiteSpeak" badge. You can customize or remove this from the **Powered By** section in branding settings:
