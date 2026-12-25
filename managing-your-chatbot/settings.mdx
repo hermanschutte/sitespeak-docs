@@ -60,6 +60,12 @@ Allow visitors to provide feedback on responses by selecting thumbs up or thumbs
 
 Allow the agent to understand the current page content when responding to questions. The agent will analyze the page where the chat is embedded to provide more relevant answers.
 
+This works on the websites you trained the agent on, and on the domains in your **Allowed Domains** list. If the chat is on a website that you did not train the agent on, add that website to **Allowed Domains**.
+
+<Warning>
+Once **Allowed Domains** has an entry, the chat loads only on the domains in the list. Add every website that shows the chat, including the ones you trained the agent on. Enter the domain only, such as `example.com`, with no `https://`, `www.` or slash at the end. Subdomains are included.
+</Warning>
+
 ### Enable File Uploads
 
 Allow visitors to upload files to the agent with their messages. Your agent can process these files and use them to answer questions.
