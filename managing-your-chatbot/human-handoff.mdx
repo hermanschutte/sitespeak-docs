@@ -153,6 +153,37 @@ When a visitor escalates, they'll be prompted to enter their email address so yo
   Instruction-driven escalation only works while **Enable Escalations** is on. With it off, the AI answers those messages as normal and never opens the escalation form on its own.
 </Note>
 
+## Working hours
+
+Set the hours when your team answers. Outside these hours, a visitor who asks for a person sees when your team is back. They can still leave their email address, and you still get your notifications.
+
+<Steps>
+  <Step title="Open the Escalations tab">
+    Go to **Configuration**, then **Settings**, and click the **Escalations** tab. **Enable Escalations** must be on.
+  </Step>
+  <Step title="Turn on Working Hours">
+    Toggle on **Working Hours**. It starts with Monday to Friday, 9:00 to 17:00, in the time zone of your browser.
+  </Step>
+  <Step title="Set your time zone and days">
+    Choose your **Time Zone**. Set one start time and one end time for each day. The end time must be after the start time. Toggle a day off to show it as **Closed**.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+The visitor sees a message like this, with the time in their own time zone:
+
+> Our team is away right now and will be back on Monday, January 11 at 2:00 PM GMT.
+
+The message is built in for English, German, Spanish, French, Italian, Portuguese, Dutch, Polish, Russian, Japanese and Chinese. In other languages, visitors see it in your default language or in English, until you add your own text. To change the message, open the **Localization** tab in Settings. Keep `{{time}}` in your text, because it shows when your team is back.
+
+The email notification to your team says when a visitor asked outside your working hours.
+
+<Note>
+  Human handoff, with working hours, is available on the Pro plan and higher.
+</Note>
+
 ## Responding via Live Chat
 
 When you receive an escalation notification, you can respond to visitors in real-time through the Inbox (Conversation History).
@@ -282,6 +313,7 @@ You can customize the messages shown to visitors during escalation in the **Loca
 - The message shown when escalating
 - Email input placeholder text
 - Confirmation messages
+- The message shown outside your [working hours](#working-hours)
 
 ## Best practices
 
