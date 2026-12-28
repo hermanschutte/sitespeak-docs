@@ -20,9 +20,13 @@ description: 'Queries your chatbot and returns the answer and URLs used to find 
 
 | Name | Type | Description |
 |------|------|-------------|
-| prompt* | String | The question or query text that you would like to send to your chatbot to answer. |
+| prompt* | String | The question or query text that you would like to send to your chatbot to answer. Maximum 16,000 characters. |
 | conversation_id | String | A unique identifier to group questions and answers sent to your chatbot. |
 | format | String | Can be either **html** or **markdown**. Defaults to return the response text in markdown. |
+
+## Rate limit
+
+You can send up to 60 queries per minute from your account, for all your chatbots together. For one chatbot, send no more than 20 queries per minute. Above a limit, the API returns a `429` status code. Wait a minute, then send the query again.
 
 <RequestExample>
 ```bash cURL
@@ -66,8 +70,14 @@ console.log(data);
 }
 ```
   </Tab>
+  <Tab title="400 Message too long">
+    Returns when the prompt is longer than 16,000 characters.
+  </Tab>
   <Tab title="401 Permission denied">
     Returns when the API token is invalid or missing.
+  </Tab>
+  <Tab title="429 Too many requests">
+    Returns when you send too many queries in a minute. See [Rate limit](#rate-limit).
   </Tab>
 </Tabs>
 
