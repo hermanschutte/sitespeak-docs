@@ -1,0 +1,93 @@
+---
+title: "Test your chatbot's answers"
+sidebarTitle: "Answer Quality"
+description: "Save questions with the answers you expect, run them all at once, and see which answers of your agent are right, wrong or missing."
+icon: "list-checks"
+---
+
+import Cta from '/snippets/cta.mdx';
+
+A change in your instructions, sources or AI model can also change answers that were right before. With **Answer Quality** you save questions once, with the answers you expect. After each change, run them again and see which answers are right, wrong or missing.
+
+<Info>
+  Answer Quality is available on all plans.
+</Info>
+
+## Add your tests
+
+A test is a question and the answer you expect. An agent can have up to 50 tests.
+
+<Steps>
+  <Step title="Open Answer Quality">
+    Open your agent and click **Answer Quality** in the sidebar.
+  </Step>
+  <Step title="Add a question">
+    Click **Add**. Write a question that visitors ask, and the **Expected answer**. Then click **Save**.
+  </Step>
+  <Step title="Or pick a question from your chats">
+    Click **Add from chats**, and click **Use** next to a question. The form starts with what your agent said. Correct it where it is wrong, then click **Save**. Questions with the label **No answer yet** start with an empty answer.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/managing-your-chatbot/answer-quality-tests.png" alt="The Tests tab with five questions and their expected answers" />
+</Frame>
+
+<Tip>
+  Write only the facts that must be in the answer, such as a price or a number of days. Your agent can use other words and add details.
+</Tip>
+
+## Run the tests
+
+Click **Run tests**. You see the highest number of credits that the run can use. Click **Run tests** again to start.
+
+The **Results** tab shows each answer with a result and the reason:
+
+| Result | What it means |
+|--------|---------------|
+| **Right** | The answer agrees with the answer you expect. A detail that the question does not ask for can be left out. |
+| **Wrong** | The answer gives another fact, or does not answer the question. |
+| **Missing** | Your agent does not know the answer. |
+| **Action** | Your agent wanted to run an action. Tests do not run actions, so this does not count as wrong. You see which action it was. |
+| **Not checked** | The agent did not answer, or we could not check the answer. This question uses no credits. |
+
+<Frame>
+  <img src="/images/managing-your-chatbot/answer-quality-results.png" alt="The Results tab with a right and a wrong answer, and the reason for each" />
+</Frame>
+
+An AI model compares each answer with the text that you wrote. It does not know if your text is correct, so an old price in the expected answer gives you a result that you cannot use. Read the reason before you change something.
+
+**Last runs** shows your 10 newest runs. Click **View** to open an older one. If you edit or delete a test, the results of past runs stay the same.
+
+## Correct a wrong or missing answer
+
+<Steps>
+  <Step title="Open the form">
+    Click **Add Updated Answer** below the result. The form starts with the question and the answer you expect.
+  </Step>
+  <Step title="Save the answer">
+    Check the text and click **Save**. Your agent uses this [Updated Answer](/training-your-chatbot/fine-tuning#using-updated-answers) from now on.
+  </Step>
+  <Step title="Run the tests again">
+    Click **Run tests** to see if the answer is right now, and if the other answers are still right.
+  </Step>
+</Steps>
+
+## Credits
+
+- Each question costs the same credits as a normal answer of your agent. The cost depends on the AI model.
+- A run starts only if you have enough credits for all questions.
+- With [your own API key](/managing-your-chatbot/bring-your-own-keys) for the provider of your agent's AI model, the tests use no credits. You still need at least one credit left to start a run.
+- In the client workspaces of an agency, tests always use credits, also with an own API key.
+
+Tests do not show up in your **Inbox** or your analytics.
+
+## Who can use it
+
+| Role | See tests and results | Add, edit and run tests |
+|------|-----------------------|-------------------------|
+| Owner and Administrator | Yes | Yes |
+| Editor | Yes | No |
+| Member | Yes | No |
+
+<Cta />
